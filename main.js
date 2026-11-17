@@ -1,21 +1,40 @@
-const nombre = prompt ("nombre del usuario")
+let total = 0;
 
-console.log(nombre)
-console.log(typeof nombre)
+let seguirComprando = true;
 
-let Año = prompt ("fecha de nacimiento del usuario")
-Año = parseInt(Año)
+do{
+let precio = prompt("Ingrese precio del producto (solo numeros):");
+precio = parseFloat(precio);
 
-console.log(Año)
-console.log(typeof Año)
+console.log(precio);
+console.log(typeof precio);
 
-let edad = 2026 - Año
+if (Number.isNaN(precio)) {
+    seguirComprando = false;
+    console.log("Precio inválido. Por favor, ingrese un número.");
+} else {
+    total = total + precio;
+    console.log(total);
 
-console.log(edad)
-console.log(typeof edad)
+    seguirComprando = prompt("quiere seguir comprando? (si/no)");
 
-const soltero = prompt ("¿está soltero?")
-console.log(soltero)
-console.log(typeof soltero)
+if (seguirComprando === "si") {
+    seguirComprando = true;
+    console.log("seguir comprando");
+} else {
+    seguirComprando = false;
+    console.log("dejar de comprar");
+}
+}
 
-alert("Hola " + nombre + ", tu edad es de " + edad + " años, y " + soltero + " estas soltero")
+ } while (seguirComprando);
+
+ console.log("Total de la compra: " + total);
+
+ if (total < 5000) {
+    console.log("Compra pequeña");
+ } else if (total >= 5000 && total <=10000) {
+    console.log("Compra mediana");
+ } else {
+    console.log("Compra grande");
+ }
