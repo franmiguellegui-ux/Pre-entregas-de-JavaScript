@@ -2,39 +2,64 @@ let total = 0;
 
 let seguirComprando = true;
 
-do{
-let precio = prompt("Ingrese precio del producto (solo numeros):");
-precio = parseFloat(precio);
-
-console.log(precio);
-console.log(typeof precio);
-
-if (Number.isNaN(precio)) {
-    seguirComprando = false;
-    console.log("Precio inválido. Por favor, ingrese un número.");
-} else {
-    total = total + precio;
-    console.log(total);
-
-    seguirComprando = prompt("quiere seguir comprando? (si/no)");
-
-if (seguirComprando === "si") {
-    seguirComprando = true;
-    console.log("seguir comprando");
-} else {
-    seguirComprando = false;
-    console.log("dejar de comprar");
-}
+function solicitarPrecio(mensaje) {
+    let precio = prompt(mensaje);
+    return precio;
 }
 
- } while (seguirComprando);
+const procesarPrecio = function(precio) {
+    precio = parseFloat(precio);
 
- console.log("Total de la compra: " + total);
+    if (Number.isNaN(precio)) {
+        console.log("Precio inválido. Por favor, ingrese un número.");
+        return NaN;
+    } else {
+        return precio;
+    }
+};
 
- if (total < 5000) {
-    console.log("Compra pequeña");
- } else if (total >= 5000 && total <=10000) {
-    console.log("Compra mediana");
- } else {
-    console.log("Compra grande");
- }
+const clasificarCompra = (total) => {
+    if (total < 5000) {
+        return "Compra pequeña";
+    } else if (total >= 5000 && total <= 10000) {
+        return "Compra mediana";
+    } else {
+        return "Compra grande";
+    }
+};
+
+function mostrarResultado(total, clasificacion) {
+    console.log("Total de la compra: " + total);
+    console.log(clasificacion);
+
+    alert("Total de la compra: " + total + "\n" + clasificacion);
+}
+
+// Algoritmo principal
+do {
+    let precio = solicitarPrecio("Ingrese el precio del producto (solo números):");
+
+    let precioProcesado = procesarPrecio(precio);
+
+    if (Number.isNaN(precioProcesado)) {
+        seguirComprando = false;
+    } else {
+        total = total + precioProcesado;
+        console.log("Total acumulado: " + total);
+
+        seguirComprando = prompt("¿Quiere seguir comprando? (si/no)");
+
+        if (seguirComprando === "si") {
+            seguirComprando = true;
+            console.log("Seguir comprando");
+        } else {
+            seguirComprando = false;
+            console.log("Dejar de comprar");
+        }
+    }
+
+} while (seguirComprando);
+
+let clasificacion = clasificarCompra(total);
+
+mostrarResultado(total, clasificacion);
